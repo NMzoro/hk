@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HR Cosmétiques - Huile Anti Chute naturelle pour une chevelure forte et éclatante. Formulée avec des ingrédients naturels marocains.">
+  <title>HK Cosmétiques - Huile Anti Chute Naturelle | Cheveux Renforcés</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-rose': '#C4617A',
+            'brand-dark': '#1A1A1A',
+            'brand-gray': '#2A2A2A',
+            'brand-light': '#F8F5F0',
+            'brand-gold': '#D4AF37'
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'fadeInUp': 'fadeInUp 0.8s ease-out forwards',
+            'slideInLeft': 'slideInLeft 0.8s ease-out forwards',
+            'slideInRight': 'slideInRight 0.8s ease-out forwards',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+            'bottleRise': 'bottleRise 1.5s ease-out forwards',
+            'bounceSoft': 'bounceSoft 2s infinite'
+          },
+          fontFamily: {
+            'sans': ['Montserrat', 'sans-serif'],
+            'serif': ['Playfair Display', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Animations améliorées */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(2deg); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 20px rgba(196, 97, 122, 0.3); }
+      to { box-shadow: 0 0 40px rgba(196, 97, 122, 0.6); }
+    }
+
+    /* Animation de la bouteille qui sort du bas */
+    @keyframes bottleRise {
+      0% { 
+        opacity: 0;
+        transform: translateY(100px) scale(0.8);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-15px) scale(1.02);
+      }
+      100% { 
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes bounceSoft {
+      0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+      40% {transform: translateY(-20px);}
+      60% {transform: translateY(-10px);}
+    }
+
+    /* Gradient text amélioré */
+    .gradient-text {
+      background: linear-gradient(135deg, #C4617A 0%, #E8A87C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Glass effect amélioré */
+    .glass-effect {
+      backdrop-filter: blur(16px);
+      background: rgba(26, 26, 26, 0.85);
+      border-bottom: 1px solid rgba(196, 97, 122, 0.15);
+    }
+
+    /* Hero background amélioré */
+    .hero-bg {
+      background: radial-gradient(circle at 25% 20%, rgba(196, 97, 122, 0.12) 0%, transparent 45%),
+                  radial-gradient(circle at 75% 80%, rgba(232, 168, 124, 0.08) 0%, transparent 45%),
+                  linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+    }
+
+    /* Amélioration de la lisibilité */
+    .text-shadow {
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Effet de carte professionnel */
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Bouton amélioré */
+    .btn-primary {
+      background: linear-gradient(135deg, #C4617A 0%, #D47C61 100%);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #B35069 0%, #C46950 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(196, 97, 122, 0.3);
+    }
+
+    /* Animation d'apparition séquentielle */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    /* Effet de brillance sur la bouteille */
+    .bottle-shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bottle-shine::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.1);
+      transform: rotate(30deg);
+      animation: shine 6s infinite linear;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) rotate(30deg); }
+      20% { transform: translateX(100%) rotate(30deg); }
+      100% { transform: translateX(100%) rotate(30deg); }
+    }
+
+    /* Style pour la direction RTL */
+    [dir="rtl"] {
+      text-align: right;
+    }
+
+  </style>
+</head>
+<body class="bg-brand-dark text-brand-light font-sans overflow-x-hidden">
+
+  <!-- Header amélioré -->
+  <nav class="fixed top-0 w-full z-50 glass-effect transition-all duration-300 py-3" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-2">
+          <a href="#"><img src="log1.png" class="w-20 h-auto" alt=""></a>
+            
+        </div>
+        
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#produit" class="text-brand-light hover:text-brand-rose transition-colors font-medium ml-3" data-translate="nav.product">Produits</a>
+          <a href="#benefices" class="text-brand-light hover:text-brand-rose transition-colors font-medium" data-translate="nav.benefits">Bénéfices</a>
+          <a href="#composition" class="text-brand-light hover:text-brand-rose transition-colors font-medium" data-translate="nav.composition">Composition</a>
+          <a href="#utilisation" class="text-brand-light hover:text-brand-rose transition-colors font-medium" data-translate="nav.usage">Utilisation</a>
+          
+          <!-- Sélecteur de langue -->
+          <div class="relative">
+            <select id="language-selector" class="bg-brand-gray text-brand-light px-3 py-1 rounded-md border border-brand-rose/30 focus:outline-none focus:ring-2 focus:ring-brand-rose">
+            <option value="fr" selected>🇫🇷 Français</option>
+            <option value="ar">🇲🇦 Arabe</option>
+          </select>
+
+            </select>
+          </div>
+          
+          <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });" class="btn-primary text-white px-6 py-2.5 rounded-full font-medium" data-translate="nav.order">
+            Commander
+          </button>
+        </div>
+        
+        <!-- Menu mobile -->
+        <div class="md:hidden flex items-center space-x-4">
+          <!-- Sélecteur de langue version mobile -->
+          <div class="relative">
+            <select id="language-selector-mobile" class="ml-6 bg-brand-gray text-brand-light px-3 py-1 rounded-md border border-brand-rose/30 focus:outline-none focus:ring-2 focus:ring-brand-rose">
+            <option value="fr" selected>🇫🇷 Français</option>
+            <option value="ar">🇲🇦 Arabe</option>
+            </select>
+          </div>
+          
+          <button id="mobile-menu-button" class="text-brand-light focus:outline-none">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Menu mobile déroulant -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-dark py-4 px-4 border-t border-brand-gray">
+      <div class="flex flex-col space-y-4">
+        <a href="#produit" class="text-brand-light hover:text-brand-rose transition-colors" data-translate="nav.product">Produit</a>
+        <a href="#benefices" class="text-brand-light hover:text-brand-rose transition-colors" data-translate="nav.benefits">Bénéfices</a>
+        <a href="#composition" class="text-brand-light hover:text-brand-rose transition-colors" data-translate="nav.composition">Composition</a>
+        <a href="#utilisation" class="text-brand-light hover:text-brand-rose transition-colors" data-translate="nav.usage">Utilisation</a>
+        <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });" class="btn-primary text-white px-4 py-2 rounded-full w-full mt-2" data-translate="nav.order">
+          Commander
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section améliorée avec animation de bouteille -->
+  <section id="produit" class="hero-bg min-h-screen flex flex-col items-center justify-center relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-20">
+    
+    <!-- Background éléments décoratifs -->
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-rose/10 rounded-full blur-3xl animate-pulse"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-brand-rose/5 rounded-full blur-2xl animate-pulse delay-1000"></div>
+    </div>
+
+    <!-- Contenu principal -->
+    <div class="relative z-10 text-center space-y-10 max-w-4xl mx-auto">
+      
+      <!-- Titre et description améliorés -->
+      <div class="space-y-6 mt-10 opacity-0 animate-fadeInUp">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight font-serif text-shadow" data-translate="hero.title">
+          Le secret d'une
+          <span class="gradient-text block mt-2">chevelure invincible</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed" data-translate="hero.description">
+          Découvrez notre huile anti-chute révolutionnaire, formulée avec des ingrédients naturels marocains pour une chevelure forte et éclatante.
+        </p>
+      </div>
+
+      <!-- Image avec animation de bouteille qui sort du bas -->
+      <div class="relative flex justify-center mt-12">
+        <div class="absolute -bottom-4 w-80 h-16 bg-gradient-to-t from-brand-rose/30 to-transparent rounded-full blur-2xl"></div>
+        <img src="image.png" 
+             alt="Huile Anti Chute HR Cosmétiques - Flacon luxueux"
+             class="w-64 sm:w-80 h-auto relative z-10 rounded-lg bottle-shine opacity-0 animate-bottleRise"
+             style="animation-delay: 0.5s; filter: drop-shadow(0 12px 10px #C4617A);">
+      </div>
+
+      <!-- Statistiques améliorées -->
+      <div class="grid grid-cols-3 gap-6 pt-12 max-w-2xl mx-auto">
+        <div class="text-center p-4 glass-effect rounded-xl card-hover opacity-0 animate-fadeInUp" style="animation-delay: 0.8s">
+          <div class="text-2xl font-bold gradient-text">0%</div>
+          <div class="text-sm text-gray-300 mt-1" data-translate="hero.parabens">Parabens</div>
+        </div>
+        <div class="text-center p-4 glass-effect rounded-xl card-hover opacity-0 animate-fadeInUp" style="animation-delay: 1.0s">
+          <div class="text-2xl font-bold gradient-text">0%</div>
+          <div class="text-sm text-gray-300 mt-1" data-translate="hero.sulfates">Sulfates</div>
+        </div>
+        <div class="text-center p-4 glass-effect rounded-xl card-hover opacity-0 animate-fadeInUp" style="animation-delay: 1.2s">
+          <div class="text-2xl font-bold gradient-text">100%</div>
+          <div class="text-sm text-gray-300 mt-1" data-translate="hero.natural">Naturel</div>
+        </div>
+      </div>
+
+    </div>
+    
+    <!-- Indicateur de défilement -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+      <div class="animate-bounce">
+        <svg class="w-6 h-6 text-brand-rose" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Bénéfices -->
+  <section id="benefices" class="py-20 px-4 sm:px-6 lg:px-8 bg-brand-dark">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold font-serif">
+          <span class="gradient-text" data-translate="benefits.title">Des résultats</span> <span data-translate="benefits.visible">visibles</span>
+        </h2>
+        <p class="text-gray-400 mt-4 max-w-2xl mx-auto" data-translate="benefits.description">Notre huile anti-chute a été spécialement formulée pour répondre aux besoins des cheveux fragilisés</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="glass-effect p-6 rounded-2xl card-hover text-center">
+          <div class="w-16 h-16 bg-brand-rose/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-seedling text-2xl text-brand-rose"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2" data-translate="benefits.growth.title">Stimule la croissance</h3>
+          <p class="text-gray-400" data-translate="benefits.growth.description">Active les follicules pileux pour une repousse plus rapide et plus dense</p>
+        </div>
+        
+        <div class="glass-effect p-6 rounded-2xl card-hover text-center">
+          <div class="w-16 h-16 bg-brand-rose/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-shield-alt text-2xl text-brand-rose"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2" data-translate="benefits.strength.title">Renforce la fibre</h3>
+          <p class="text-gray-400" data-translate="benefits.strength.description">Prévient la casse et les pointes fourchues pour des cheveux plus résistants</p>
+        </div>
+        
+        <div class="glass-effect p-6 rounded-2xl card-hover text-center">
+          <div class="w-16 h-16 bg-brand-rose/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-spa text-2xl text-brand-rose"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2" data-translate="benefits.nutrition.title">Nutrit en profondeur</h3>
+          <p class="text-gray-400" data-translate="benefits.nutrition.description">Apporte les nutriments essentiels pour des cheveux hydratés et brillants</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Témoignages (nouvelle section) -->
+  <section class="py-20 px-4 sm:px-6 lg:px-8 bg-brand-gray">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold font-serif">
+          <span data-translate="testimonials.title1">Ils ont essayé,</span> <span class="gradient-text" data-translate="testimonials.title2">ils adorent</span>
+        </h2>
+        <p class="text-gray-400 mt-4 max-w-2xl mx-auto" data-translate="testimonials.description">Découvrez les témoignages de nos clients satisfaits</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="glass-effect p-6 rounded-2xl card-hover">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-brand-rose/20 rounded-full flex items-center justify-center">
+              <span class="text-brand-rose font-bold">NJ</span>
+            </div>
+            <div class="ml-4">
+              <h4 class="font-semibold mr-2" data-translate="tem.1">Nouhaila JA.</h4>
+              <div class="flex text-amber-400 mr-2">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-300 italic" data-translate="testimonials.testimonial1">"Après seulement un mois d'utilisation, ma chute de cheveux a réduit de moitié. Je recommande vivement !"</p>
+        </div>
+        
+        <div class="glass-effect p-6 rounded-2xl card-hover">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-brand-rose/20 rounded-full flex items-center justify-center">
+              <span class="text-brand-rose font-bold">OJ</span>
+            </div>
+            <div class="ml-4">
+              <h4 class="font-semibold mr-2" data-translate="tem.2">Oumaima J.</h4>
+              <div class="flex text-amber-400 mr-2">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-300 italic" data-translate="testimonials.testimonial2">"Texture légère qui ne graisse pas les cheveux. Parfum délicat et résultats visibles en quelques semaines."</p>
+        </div>
+        
+        <div class="glass-effect p-6 rounded-2xl card-hover">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-brand-rose/20 rounded-full flex items-center justify-center">
+              <span class="text-brand-rose font-bold">YS</span>
+            </div>
+            <div class="ml-4">
+              <h4 class="font-semibold mr-2" data-translate="tem.3">Yassmine Se.</h4>
+              <div class="flex text-amber-400 mr-2">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-300 italic" data-translate="testimonials.testimonial3">"Mes cheveux sont plus forts et brillants. La repousse est visible, surtout sur les tempes. Un must-have !"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Section Témoignage Client -->
+<section class="py-16 px-4 sm:px-6 lg:px-8 bg-brand-dark">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-bold font-serif">
+        <span class="gradient-text" data-translate="temoignage">Témoignage</span> <span data-translate="client">Client</span>
+      </h2>
+      <p class="text-gray-400 mt-4 max-w-2xl mx-auto" data-translate="intro_temoignage">Découvrez l'expérience authentique de nos clients satisfaits</p>
+    </div>
+    
+    <div class="flex flex-col lg:flex-row items-center gap-10">
+      <!-- Vidéo à gauche -->
+<div class="lg:w-1/2">
+  <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+    
+    <!-- IMAGE avec bouton play -->
+    <div class="relative w-full h-0 pb-[56.25%] rounded-2xl overflow-hidden">
+      <img 
+        src="tem1.png" 
+        alt="Vidéo Témoignage" 
+        class="absolute inset-0 w-full h-full object-cover rounded-2xl"
+      />
+      
+      <!-- Bouton Play -->
+      <a href="https://www.instagram.com/stories/highlights/17971985114748871/" target="_blank" class="absolute inset-0 flex items-center justify-center">
+        <div class="w-20 h-20 bg-brand-rose/20 rounded-full flex items-center justify-center cursor-pointer transform hover:scale-110 transition-transform duration-300">
+          <svg class="w-10 h-10 text-brand-rose ml-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+      </a>
+    </div>
+
+    <!-- Texte en dessous de l’image -->
+    <div class="text-center mt-4">
+      <p class="text-gray-300 font-medium" data-translate="cliquez_video">Cliquez pour lire le témoignage vidéo</p>
+    </div>
+  </div>
+
+  <!-- Transcription du témoignage -->
+  <div class="mt-6 glass-effect p-6 rounded-2xl">
+    <h3 class="text-lg font-semibold mb-3 flex items-center">
+      <i class="fas fa-quote-left text-brand-rose mr-2"></i>
+      <span class="mr-2" data-translate="transcription_titre">Transcription du témoignage</span>
+    </h3>
+    <p class="text-gray-300 italic" data-translate="transcription_texte">
+      "J'utilise l'huile HK Cosmétiques depuis 3 mois maintenant et les résultats sont incroyables. Ma chute de cheveux a diminué de manière significative et je vois une repousse visible sur toute ma tête. Le produit est facile à appliquer et ne laisse pas les cheveux gras."
+    </p>
+    <div class="flex items-center mt-4 pt-4 border-t border-gray-700">
+      <i class="fas fa-user-circle text-brand-rose mr-2"></i>
+      <span class="text-gray-400 text-sm mr-2" data-translate="auteur_temoignage">Yassmine, utilise le produit depuis 2 mois</span>
+    </div>
+  </div>
+</div>
+
+      
+      <!-- Photo du client à droite -->
+      <div class="lg:w-1/2">
+        <div class="relative">
+          <div class="glass-effect p-8 rounded-2xl text-center">
+            <div class="relative inline-block">
+              <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-brand-rose/20 shadow-lg">
+                <img 
+                  src="514694401_18515120788018070_1426180600395037030_n.jpg" 
+                  alt="Sophie - Cliente satisfaite" 
+                  class="w-full h-full object-cover"
+                >
+              </div>
+            </div>
+            
+            <h3 class="text-2xl font-bold" data-translate="nom_client">Yassmine Seniora</h3>            
+            <div class="flex justify-center mb-6">
+              <div class="flex text-amber-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <span class="text-gray-400 mr-2" data-translate="note">5/5</span>
+            </div>
+          
+            <div class="mt-8 pt-6 border-t border-gray-700">
+              <p class="text-gray-400 text-sm" data-translate="avis_client">
+                "Je recommande vivement ce produit à toutes les personnes qui luttent contre la chute de cheveux. Les résultats valent vraiment l'investissement."
+              </p>
+            </div>
+          </div>
+          
+          <!-- Élément décoratif -->
+          <div class="absolute -top-4 -right-4 w-24 h-24 bg-brand-rose/10 rounded-full blur-xl z-0"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Section Composition -->
+  <section id="composition" class="py-20 px-4 sm:px-6 lg:px-8 bg-brand-dark">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold font-serif">
+          <span data-translate="composition.title1">Une formule</span> <span class="gradient-text" data-translate="composition.title2">100% naturelle</span>
+        </h2>
+        <p class="text-gray-400 mt-4 max-w-2xl mx-auto" data-translate="composition.description">Notre huile combine des ingrédients sélectionnés pour leur efficacité prouvée</p>
+      </div>
+      
+      <div class="flex flex-col lg:flex-row items-center gap-12">
+        <div class="lg:w-1/2">
+          <img 
+            src="e051e8f7-af2a-45f7-8922-8298bd1e8ca5.png" 
+            alt="Ingrédients naturels de l'huile HR Cosmétiques" 
+            class="rounded-2xl shadow-xl w-full max-w-md h-auto object-cover mx-auto"
+          />
+        </div>
+        
+        <div class="lg:w-1/2">
+          <div class="space-y-6">
+            <div class="flex items-start">
+              <div class="bg-brand-rose/10 p-3 rounded-full mr-4">
+                <i class="fas fa-leaf text-brand-rose"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold" data-translate="composition.ingredient1.title">Huile d'Argan</h3>
+                <p class="text-gray-400" data-translate="composition.ingredient1.description">Riche en vitamine E et antioxydants, nourrit et protège les cheveux des agressions extérieures.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="bg-brand-rose/10 p-3 rounded-full mr-4">
+                <i class="fas fa-leaf text-brand-rose"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold" data-translate="composition.ingredient2.title">Huile de Ricin</h3>
+                <p class="text-gray-400" data-translate="composition.ingredient2.description">Stimule la pousse et renforce la fibre capillaire grâce à sa teneur en acide ricinoléique.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="bg-brand-rose/10 p-3 rounded-full mr-4">
+                <i class="fas fa-leaf text-brand-rose"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold" data-translate="composition.ingredient3.title">Huile de Lavande</h3>
+                <p class="text-gray-400" data-translate="composition.ingredient3.description">Apaisante et régulatrice, elle calme le cuir chevelu et favorise un environnement sain pour la pousse.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="bg-brand-rose/10 p-3 rounded-full mr-4">
+                <i class="fas fa-leaf text-brand-rose"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold" data-translate="composition.ingredient4.title">Vitamine E</h3>
+                <p class="text-gray-400" data-translate="composition.ingredient4.description">Antioxydant puissant qui protège les cheveux et prévient le vieillissement prématuré.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Section Disponibilité Produit -->
+<section id="utilisation" class="py-16 px-4 sm:px-6 lg:px-8 bg-brand-gray">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col lg:flex-row items-center gap-12">
+
+      <!-- Image du produit -->
+      <div class="lg:w-1/2 flex justify-center">
+        <div class="relative">
+          <img 
+            src="b.png" 
+            alt="HR Cosmétiques - Huile Anti Chute 50ml" 
+            class="w-64 h-auto shadow-2xl rounded-2xl transform hover:scale-105 transition-transform duration-300"
+          />
+          <div class="btn-primary absolute -bottom-4 -right-4 bg-brand-rose text-white px-4 py-2 rounded-full font-bold" data-translate="flacon_ml">
+            50 ml
+          </div>
+        </div>
+      </div>
+
+      <!-- Disponibilité -->
+      <div class="lg:w-1/2">
+        <h2 class="text-3xl sm:text-4xl font-bold font-serif mb-6" data-translate="disponible_flacon">
+          Disponible en flacon de <span class="gradient-text">50 ml</span>
+        </h2>
+
+        <div class="space-y-4">
+          <div class="flex items-center">
+            <div class="bg-brand-rose/20 p-2 rounded-full mr-4">
+              <i class="fas fa-check text-brand-rose"></i>
+            </div>
+            <p class="text-gray-400 mr-2" data-translate="format_pratique">Format pratique et économique</p>
+          </div>
+
+          <div class="flex items-center">
+            <div class="bg-brand-rose/20 p-2 rounded-full mr-4">
+              <i class="fas fa-check text-brand-rose"></i>
+            </div>
+            <p class="text-gray-400 mr-2" data-translate="duree_utilisation">Durée d'utilisation : 2 à 3 mois</p>
+          </div>
+
+          <div class="flex items-center">
+            <div class="bg-brand-rose/20 p-2 rounded-full mr-4">
+              <i class="fas fa-check text-brand-rose"></i>
+            </div>
+            <p class="text-gray-400 mr-2" data-translate="application_freq">Application 2 à 3 fois par semaine</p>
+          </div>
+        </div>
+
+        <div class="mt-8 p-4 glass-effect rounded-xl shadow-md">
+          <p class="text-brand-dark font-semibold flex items-center">
+            <i class="fas fa-bolt text-brand-rose mr-2"></i>
+            <span class="text-white mr-2" data-translate="stock_limite">Stock limité - Commandez maintenant !</span>
+          </p>
+        </div>
+
+        <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });" class="btn-primary text-white px-8 py-3 rounded-full font-medium mt-6" data-translate="btn_commander">
+          Commander maintenant
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Section FAQ (nouvelle section) -->
+  <section id="faq" class="py-20 px-4 sm:px-6 lg:px-8 bg-brand-gray">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold font-serif">
+          <span data-translate="faq.title1">Questions</span> <span class="gradient-text" data-translate="faq.title2">fréquentes</span>
+        </h2>
+        <p class="text-gray-400 mt-4 max-w-2xl mx-auto" data-translate="faq.description">Trouvez les réponses aux questions les plus courantes sur notre produit</p>
+      </div>
+      
+      <div class="space-y-6">
+        <div class="glass-effect p-6 rounded-2xl card-hover">
+          <h3 class="text-xl font-semibold mb-2 flex items-center">
+            <i class="fas fa-question-circle text-brand-rose mr-3"></i>
+            <span data-translate="faq.question1">En combien de temps vois-on les résultats ?</span>
+          </h3>
+          <p class="text-gray-300" data-translate="faq.answer1">La plupart de nos clients observent une réduction de la chute de cheveux après 3 à 4 semaines d'utilisation régulière. Les résultats optimaux sont visibles après 2 à 3 mois d'application.</p>
+        </div>
+        
+        <div class="glass-effect p-6 rounded-2xl card-hover">
+          <h3 class="text-xl font-semibold mb-2 flex items-center">
+            <i class="fas fa-question-circle text-brand-rose mr-3"></i>
+            <span data-translate="faq.question2">Comment utiliser l'huile anti-chute ?</span>
+          </h3>
+          <p class="text-gray-300" data-translate="faq.answer2">Appliquez une petite quantité d'huile sur le cuir chevelu en massant délicatement avec le bout des doigts. Laissez agir au moins 30 minutes ou toute la nuit avant de shampooiner. Utilisez 2 à 3 fois par semaine.</p>
+        </div>
+        
+        <div class="glass-effect p-6 rounded-2xl card-hover">
+          <h3 class="text-xl font-semibold mb-2 flex items-center">
+            <i class="fas fa-question-circle text-brand-rose mr-3"></i>
+            <span data-translate="faq.question3">L'huile est-elle grasse ?</span>
+          </h3>
+          <p class="text-gray-300" data-translate="faq.answer3">Notre formule a été spécialement conçue pour être légère et non grasse. Elle pénètre rapidement sans laisser de film gras sur les cheveux, même si vous choisissez de ne pas la rincer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+<!-- Section Contact -->
+<section id="contact" class="py-16 px-4 sm:px-6 lg:px-8 bg-brand-gray">
+  <div class="max-w-5xl mx-auto">
+    
+    <!-- Titre -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-bold font-serif">
+        <span class="gradient-text" data-translate="commandez">Commandez</span>-<span data-translate="nous">nous</span>
+      </h2>
+      <p class="text-gray-400 mt-4 max-w-2xl mx-auto" data-translate="description">
+        Passez votre commande facilement en remplissant le formulaire ci-dessous.<br>
+        Notre équipe vous contactera rapidement pour confirmer votre demande.
+      </p>
+    </div>
+    
+    <!-- Formulaire centré -->
+    <div class="flex justify-center">
+      <div class="glass-effect p-8 rounded-2xl w-full max-w-xl">
+        <h3 class="text-xl font-semibold mb-6 text-center" data-translate="envoyez_message">Envoyez-nous un message</h3>
+        
+        <form id="orderForm"  class="space-y-4">
+          <div>
+            <label for="name" class="block text-gray-300 mb-2" data-translate="label_nom">Nom complet</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              class="w-full bg-brand-dark border border-brand-rose/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-rose"
+              placeholder="Votre nom"
+              data-translate="placeholder_nom"
+            >
+          </div>
+          
+          <div>
+            <label for="phone" class="block text-gray-300 mb-2" data-translate="label_tel">Numéro de téléphone</label>
+            <input 
+              type="tel" 
+              id="phone" 
+              name="phone"
+              class="w-full bg-brand-dark border border-brand-rose/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-rose"
+              placeholder="Votre numéro"
+              data-translate="placeholder_tel"
+            >
+          </div>
+          
+          <div>
+            <label for="city" class="block text-gray-300 mb-2" data-translate="label_ville">Ville</label>
+            <input 
+              type="text" 
+              id="city" 
+              name="city"
+              class="w-full bg-brand-dark border border-brand-rose/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-rose"
+              placeholder="Votre ville"
+              data-translate="placeholder_ville"
+            >
+          </div>
+          
+          <div>
+            <label for="address" class="block text-gray-300 mb-2" data-translate="label_adresse">Adresse</label>
+            <textarea 
+              id="address" 
+              rows="3"
+              name="address"
+              class="w-full bg-brand-dark border border-brand-rose/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-rose"
+              placeholder="Votre adresse complète"
+              data-translate="placeholder_adresse"
+            ></textarea>
+          </div>
+          
+          <button type="submit" class="btn-primary text-white px-6 py-3 rounded-full font-medium w-full mt-4" data-translate="btn_envoyer">
+            Envoyer
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+  <!-- Footer amélioré -->
+  <footer class="bg-brand-dark border-t border-brand-gray/30 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="text-2xl font-bold mb-4">
+            <a href="#"><img src="log1.png" class="w-20 h-auto" alt=""></a>
+              
+          </div>
+          <p class="text-gray-400" data-translate="footer.description">Des solutions naturelles pour une beauté authentique et responsable.</p>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4" data-translate="footer.products">Produits</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-brand-rose transition-colors" data-translate="footer.oil">Huile anti-chute</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4" data-translate="footer.information">Informations</h3>
+          <ul class="space-y-2">
+            <li><a href="#produits" class="text-gray-400 hover:text-brand-rose transition-colors" data-translate="footer.about">Produit</a></li>
+            <li><a href="#benefices" class="text-gray-400 hover:text-brand-rose transition-colors" data-translate="footer.contact">Bénefices</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-brand-rose transition-colors" data-translate="footer.delivery">Livraison</a></li>
+            <li><a href="#faq" class="text-gray-400 hover:text-brand-rose transition-colors" data-translate="footer.faq">FAQ</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4" data-translate="footer.contact">Contact</h3>
+          <ul class="space-y-2">
+            <li class="text-gray-400"><i class="fas fa-envelope mr-2 text-brand-rose ml-2"></i> contact@med.com</li>
+            <li class="text-gray-400"><i class="fas fa-phone mr-2 text-brand-rose ml-2"></i><a href="tel:+212644965524"  data-translate="footer.phone"></a></li>
+            <li class="flex space-x-4 pt-2">
+              <a href="#" class="text-gray-400 hover:text-brand-rose transition-colors ml-3"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://www.instagram.com/hkcos_metiques/" class="text-gray-400 hover:text-brand-rose transition-colors"><i class="fab fa-instagram"></i></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-brand-gray/30 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-500 text-sm text-center">© 2025 HK Cosmétiques. <span data-translate="footer.rights">Tous droits réservés.</span></p>
+      </div>
+    </div>
+  </footer>
+    <a id="whatsapp-btn" 
+     href="https://wa.me/+212644965524" 
+     target="_blank"
+     class="fixed bottom-10 right-10 bg-green-500 p-4 rounded-full shadow-lg hidden transition-transform duration-300 transform scale-0 hover:scale-110">
+    <img width="24" height="24" src="https://www.svgrepo.com/show/452133/whatsapp.svg" alt="">
+  </a>
+<script>
+  // Récupérer la langue préférée ou défaut 'fr'
+  const lang = localStorage.getItem('preferred-language') || 'fr';
+
+  const translationss = {
+    fr: {
+      warning_title: 'Champs manquants',
+      warning_text: 'Veuillez remplir tous les champs du formulaire.',
+      success_title: 'Message prêt à être envoyé !',
+      success_text: 'Nous vous redirigeons vers WhatsApp...',
+      confirm_button: 'Continuer',
+      whatsapp_message_intro: 'Bonjour, je souhaite passer une commande:'
+    },
+    ar: {
+      warning_title: 'حقول ناقصة',
+      warning_text: 'يرجى ملء جميع حقول النموذج.',
+      success_title: 'الرسالة جاهزة للإرسال!',
+      success_text: 'سيتم توجيهك إلى واتساب...',
+      confirm_button: 'استمرار',
+      whatsapp_message_intro: 'مرحباً، أود تقديم طلب:'
+    }
+  };
+
+  const form = document.getElementById('orderForm');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = form.name.value.trim();
+    const phone = form.phone.value.replace(/\s+/g, '');
+    const city = form.city.value.trim();
+    const address = form.address.value.trim();
+
+    // Vérifie si la langue est supportée, sinon 'fr'
+    const currentLang = translationss[lang] ? lang : 'fr';
+
+    if (!name || !phone || !city || !address) {
+      Swal.fire({
+        icon: 'warning',
+        title: translationss[currentLang].warning_title,
+        text: translationss[currentLang].warning_text
+      });
+      return;
+    }
+
+    const message = `${translationss[currentLang].whatsapp_message_intro}\nNom: ${name}\nNuméro: ${phone}\nVille: ${city}\nAdresse: ${address}`;
+    const whatsappURL = `https://wa.me/+212644965524?text=${encodeURIComponent(message)}`;
+
+    Swal.fire({
+      icon: 'success',
+      title: translationss[currentLang].success_title,
+      text: translationss[currentLang].success_text,
+      confirmButtonText: translationss[currentLang].confirm_button,
+        customClass: {
+    confirmButton: 'btn btn-primary'
+  }
+    
+    }).then(() => {
+      window.open(whatsappURL, '_blank');
+            // Vider les champs après envoi
+      form.name.value = '';
+      form.phone.value = '';
+      form.city.value = '';
+      form.address.value = '';
+    });
+  });
+</script>
+
+
+  <script>
+    const btn = document.getElementById('whatsapp-btn');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        btn.classList.remove('hidden', 'scale-0');
+        btn.classList.add('scale-100');
+      } else {
+        btn.classList.add('scale-0');
+        btn.classList.remove('scale-100');
+        setTimeout(() => btn.classList.add('hidden'), 300); // cacher après l'animation
+      }
+    });
+  </script>
+
+  <script>
+    // Script pour le menu mobile
+    document.getElementById('mobile-menu-button').addEventListener('click', function() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+    // Script pour la navbar fixed
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('py-2');
+      } else {
+        navbar.classList.remove('py-2');
+      }
+    });
+
+    // Animation d'apparition séquentielle des éléments
+    document.addEventListener('DOMContentLoaded', function() {
+      const staggerItems = document.querySelectorAll('.stagger-item');
+      staggerItems.forEach((item, index) => {
+        item.style.animationDelay = `${index * 0.2}s`;
+        item.classList.add('animate-fadeInUp');
+      });
+    });
+
+    // Système de traduction
+    const translations = {
+      fr: {
+        // Navigation
+        "nav.product": "Produits",
+        "nav.benefits": "Bénéfices",
+        "nav.composition": "Composition",
+        "nav.usage": "Utilisation",
+        "nav.order": "Commander",
+        
+        // Hero section
+        "hero.title": "Le secret d'une <span class='gradient-text block mt-2'>chevelure invincible</span>",
+        "hero.description": "Découvrez notre huile anti-chute révolutionnaire, formulée avec des ingrédients naturels marocains pour une chevelure forte et éclatante.",
+        "hero.parabens": "Parabens",
+        "hero.sulfates": "Sulfates",
+        "hero.natural": "Naturel",
+        
+        // Benefits section
+        "benefits.title": "Des résultats",
+        "benefits.visible": "visibles",
+        "benefits.description": "Notre huile anti-chute a été spécialement formulée pour répondre aux besoins des cheveux fragilisés",
+        "benefits.growth.title": "Stimule la croissance",
+        "benefits.growth.description": "Active les follicules pileux pour une repousse plus rapide et plus dense",
+        "benefits.strength.title": "Renforce la fibre",
+        "benefits.strength.description": "Prévient la casse et les pointes fourchues pour des cheveux plus résistants",
+        "benefits.nutrition.title": "Nutrit en profondeur",
+        "benefits.nutrition.description": "Apporte les nutriments essentiels pour des cheveux hydratés et brillants",
+        
+        // Testimonials section
+        "testimonials.title1": "Ils ont essayé,",
+        "testimonials.title2": "ils adorent",
+        "testimonials.description": "Découvrez les témoignages de nos clients satisfaits",
+        "testimonials.testimonial1": "\"Après seulement un mois d'utilisation, ma chute de cheveux a réduit de moitié. Je recommande vivement !\"",
+        "testimonials.testimonial2": "\"Texture légère qui ne graisse pas les cheveux. Parfum délicat et résultats visibles en quelques semaines.\"",
+        "testimonials.testimonial3": "\"Mes cheveux sont plus forts et brillants. La repousse est visible, surtout sur les tempes. Un must-have !\"",
+        
+        // Composition section
+        "composition.title1": "Une formule",
+        "composition.title2": "100% naturelle",
+        "composition.description": "Notre huile combine des ingrédients sélectionnés pour leur efficacité prouvée",
+        "composition.ingredient1.title": "Huile d'Argan",
+        "composition.ingredient1.description": "Riche en vitamine E et antioxydants, nourrit et protège les cheveux des agressions extérieures.",
+        "composition.ingredient2.title": "Huile de Ricin",
+        "composition.ingredient2.description": "Stimule la pousse et renforce la fibre capillaire grâce à sa teneur en acide ricinoléique.",
+        "composition.ingredient3.title": "Huile de Lavande",
+        "composition.ingredient3.description": "Apaisante et régulatrice, elle calme le cuir chevelu et favorise un environnement sain pour la pousse.",
+        "composition.ingredient4.title": "Vitamine E",
+        "composition.ingredient4.description": "Antioxydant puissant qui protège les cheveux et prévient le vieillissement prématuré.",
+        
+        // FAQ section
+        "faq.title1": "Questions",
+        "faq.title2": "fréquentes",
+        "faq.description": "Trouvez les réponses aux questions les plus courantes sur notre produit",
+        "faq.question1": "En combien de temps vois-on les résultats ?",
+        "faq.answer1": "La plupart de nos clients observent une réduction de la chute de cheveux après 3 à 4 semaines d'utilisation régulière. Les résultats optimaux sont visibles après 2 à 3 mois d'application.",
+        "faq.question2": "Comment utiliser l'huile anti-chute ?",
+        "faq.answer2": "Appliquez une petite quantité d'huile sur le cuir chevelu en massant délicatement avec le bout des doigts. Laissez agir au moins 30 minutes ou toute la nuit avant de shampooiner. Utilisez 2 à 3 fois par semaine.",
+        "faq.question3": "L'huile est-elle grasse ?",
+        "faq.answer3": "Notre formule a été spécialement conçue pour être légère et non grasse. Elle pénètre rapidement sans laisser de film gras sur les cheveux, même si vous choisissez de ne pas la rincer.",
+        
+        // Footer section
+        "footer.description": "Des solutions naturelles pour une beauté authentique et responsable.",
+        "footer.products": "Produits",
+        "footer.oil": "Huile anti-chute",
+        "footer.information": "Informations",
+        "footer.about": "Produit",
+        "footer.contact": "Bénéfices",
+        "footer.delivery": "Livraison",
+        "footer.faq": "FAQ",
+        "footer.rights": "Tous droits réservés.",
+        "footer.legal": "Mentions légales",
+        "footer.privacy": "Politique de confidentialité",
+        "footer.terms": "Conditions générales",
+        "footer.phone":"+212 644965524",
+        "tem.1":"Nouhaila JA.",
+        "tem.2":"Oumaima J.",
+        "tem.3":"Yassmine Se.",
+
+
+  "commandez": "Commandez",
+  "nous": "nous",
+  "description": "Passez votre commande facilement en remplissant le formulaire ci-dessous. Notre équipe vous contactera rapidement pour confirmer votre demande.",
+  "envoyez_message": "Envoyez-nous un message",
+  "label_nom": "Nom complet",
+  "placeholder_nom": "Votre nom",
+  "label_tel": "Numéro de téléphone",
+  "placeholder_tel": "Votre numéro",
+  "label_ville": "Ville",
+  "placeholder_ville": "Votre ville",
+  "label_adresse": "Adresse",
+  "placeholder_adresse": "Votre adresse complète",
+  "btn_envoyer": "Envoyer",
+
+  "flacon_ml": "50 ml",
+  "disponible_flacon": "Disponible en flacon de",
+  "format_pratique": "Format pratique et économique",
+  "duree_utilisation": "Durée d'utilisation : de 2 à 3 mois",
+  "application_freq": "Application 2 à 3 fois par semaine",
+  "stock_limite": "Stock limité - Commandez maintenant !",
+  "btn_commander": "Commander maintenant",
+
+  "temoignage": "Témoignage",
+  "client": "Client",
+  "intro_temoignage": "Découvrez l'expérience authentique de nos clients satisfaits",
+  "cliquez_video": "Cliquez pour lire le témoignage vidéo",
+  "duree_video": "Durée: 2:45",
+  "transcription_titre": "Transcription du témoignage",
+  "transcription_texte": "J'utilise l'huile HK Cosmétiques depuis 2 mois et les résultats sont incroyables. Ma chute de cheveux a diminué de manière significative et je remarque une repousse sur toute ma tête. Le produit est facile à appliquer et ne rend pas les cheveux gras.",
+  "auteur_temoignage": "Yassmine, utilise le produit depuis 2 mois",
+  "nom_client": "Yassmine Seniora",
+  "note": "5/5",
+  "avis_client": "Je recommande vivement ce produit à toutes les personnes qui luttent contre la chute de cheveux. Les résultats valent vraiment l'investissement."
+
+
+      },
+      ar: {
+        // Navigation
+        "nav.product": "المنتج",
+        "nav.benefits": "الفوائد",
+        "nav.composition": "التركيبة",
+        "nav.usage": "طريقة الاستخدام",
+        "nav.order": "اطلب الآن",
+
+  "tem.1": "نُهيلة ج.أ.",
+  "tem.2": "أميمة ج.",
+  "tem.3": "ياسمين س.",
+
+    "commandez": "اطلب",
+  "nous": "منا",
+  "description": "قم بإرسال طلبك بسهولة عن طريق ملء النموذج أدناه. سيتواصل معك فريقنا بسرعة لتأكيد طلبك.",
+  "envoyez_message": "أرسل لنا رسالة",
+  "label_nom": "الاسم الكامل",
+  "placeholder_nom": "اسمك",
+  "label_tel": "رقم الهاتف",
+  "placeholder_tel": "رقمك",
+  "label_ville": "المدينة",
+  "placeholder_ville": "مدينتك",
+  "label_adresse": "العنوان",
+  "placeholder_adresse": "عنوانك الكامل",
+  "btn_envoyer": "إرسال",
+    "flacon_ml": "50 مل",
+  "disponible_flacon": "متوفر في زجاجة بحجم",
+  "format_pratique": "تنسيق عملي واقتصادي",
+  "duree_utilisation": "مدة الاستخدام: من شهرين إلى 2 أشهر",
+  "application_freq": "يُستخدم 2 إلى 3 مرات في الأسبوع",
+  "stock_limite": "الكمية محدودة - اطلب الآن!",
+  "btn_commander": "اطلب الآن",
+    "temoignage": "تجربة",
+  "client": "العميل",
+  "intro_temoignage": "اكتشف التجارب الحقيقية لعملائنا الراضين",
+  "cliquez_video": "انقر لعرض فيديو الشهادة",
+  "duree_video": "المدة: 2:45",
+  "transcription_titre": "نص الشهادة",
+  "transcription_texte": "أستخدم زيت HK Cosmétiques منذ 2 أشهر والنتائج مذهلة. تساقط شعري انخفض بشكل ملحوظ وألاحظ نموًا جديدًا في جميع أنحاء رأسي. المنتج سهل الاستخدام ولا يجعل الشعر دهنيًا.",
+  "auteur_temoignage": "ياسمين, تستخدم المنتج منذ 2 أشهر",
+  "nom_client": "ياسمين سينيورا",
+  "note": "5/5",
+  "avis_client": "أنصح بشدة بهذا المنتج لكل من يعاني من تساقط الشعر. النتائج تستحق فعلاً الاستثمار.",
+        
+        // Hero section
+        "hero.title": "سر <span class='gradient-text block mt-2'>شعر لا يقهر</span>",
+        "hero.description": "اكتشف زيتنا المضاد لتساقط الشعر الثوري، المصنوع من مكونات طبيعية مغربية لشعر قوي ولامع.",
+        "hero.parabens": "البارابين",
+        "hero.sulfates": "الكبريتات",
+        "hero.natural": "طبيعي",
+        
+        // Benefits section
+        "benefits.title": "نتائج",
+        "benefits.visible": "مرئية",
+        "benefits.description": "تم تصميم زيتنا المضاد لتساقط الشعر خصيصًا لتلبية احتياجات الشعر الضعيف",
+        "benefits.growth.title": "يحفز النمو",
+        "benefits.growth.description": "ينشط بصيلات الشعر لنمو أسرع وأكثف",
+        "benefits.strength.title": "يقوي الألياف",
+        "benefits.strength.description": "يمنع التقصف والأطراف المتقصفة لشعر أكثر مقاومة",
+        "benefits.nutrition.title": "يغذي بعمق",
+        "benefits.nutrition.description": "يوفر العناصر الغذائية الأساسية لشعر رطب ولامع",
+        
+        // Testimonials section
+        "testimonials.title1": "جربوه،",
+        "testimonials.title2": "أعجبهم",
+        "testimonials.description": "اكتشف آراء عملائنا الراضين",
+        "testimonials.testimonial1": "\"بعد شهر واحد فقط من الاستخدام، انخفض تساقط شعري إلى النصف. أوصي بشدة!\"",
+        "testimonials.testimonial2": "\"قوام خفيف لا يدهن الشعر. رائحة لطيفة ونتائج مرئية في بضعة أسابيع.\"",
+        "testimonials.testimonial3": "\"أصبح شعري أقوى وأكثر لمعانًا. النمو مرئي، خاصة عند الصدغين. منتج must-have!\"",
+        
+        // Composition section
+        "composition.title1": "تركيبة",
+        "composition.title2": "طبيعية 100%",
+        "composition.description": "يجمع زيتنا بين مكونات مختارة لفعاليتها المثبتة",
+        "composition.ingredient1.title": "زيت الأرغان",
+        "composition.ingredient1.description": "غني بفيتامين E ومضادات الأكسدة، يغذي ويحمي الشعر من الاعتداءات الخارجية.",
+        "composition.ingredient2.title": "زيت الخروع",
+        "composition.ingredient2.description": "يحفز النمو ويقوي الألياف الشعرية بفضل محتواه من حمض الريسينوليك.",
+        "composition.ingredient3.title": "زيت اللافندر",
+        "composition.ingredient3.description": "مهدئ ومنظم، يهدئ فروة الرأس ويعزز بيئة صحية للنمو.",
+        "composition.ingredient4.title": "فيتامين E",
+        "composition.ingredient4.description": "مضاد قوي للأكسدة يحمي الشعر ويمنع الشيخوخة المبكرة.",
+        
+        // FAQ section
+        "faq.title1": "أسئلة",
+        "faq.title2": "شائعة",
+        "faq.description": "ابحث عن إجابات للأسئلة الأكثر شيوعًا حول منتجنا",
+        "faq.question1": "في كم وقت تظهر النتائج؟",
+        "faq.answer1": "يلاحظ معظم عملائنا انخفاضًا في تساقط الشعر بعد 3 إلى 4 أسابيع من الاستخدام المنتظم. تظهر النتائج المثلى بعد 2 إلى 3 أشهر من التطبيق.",
+        "faq.question2": "كيفية استخدام الزيت المضاد لتساقط الشعر؟",
+        "faq.answer2": "ضع كمية صغيرة من الزيت على فروة الرأس مع التدليك برفق بأطراف الأصابع. اتركه يعمل لمدة 30 دقيقة على الأقل أو طوال الليل قبل الشامبو. استخدم 2 إلى 3 مرات في الأسبوع.",
+        "faq.question3": "هل الزيت دهني؟",
+        "faq.answer3": "تم تصميم تركيبتنا خصيصًا لتكون خفيفة وغير دهنية. يتم امتصاصها بسرعة دون ترك فيلم دهني على الشعر، حتى إذا اخترت عدم شطفها.",
+        
+        // Footer section
+        "footer.description": "حلول طبيعية لجمال أصيل ومسؤول.",
+        "footer.products": "المنتجات",
+        "footer.oil": "زيت مضاد لتساقط الشعر",
+        "footer.information": "معلومات",
+        "footer.about": "معلومات عنا",
+        "footer.contact": "اتصل بنا",
+        "footer.delivery": "التوصيل",
+        "footer.faq": "أسئلة شائعة",
+        "footer.rights": "جميع الحقوق محفوظة.",
+        "footer.legal": "شروط قانونية",
+        "footer.privacy": "سياسة الخصوصية",
+        "footer.terms": "الشروط العامة",
+        "footer.phone":"644965524 212+"
+      }
+    };
+
+    // Fonction pour changer la langue
+    function changeLanguage(lang) {
+      // Changer l'attribut lang de l'élément html
+      document.documentElement.lang = lang;
+      
+      // Changer la direction du document pour l'arabe
+      if (lang === 'ar') {
+        document.documentElement.dir = 'rtl';
+        document.body.classList.add('text-right');
+      } else {
+        document.documentElement.dir = 'ltr';
+        document.body.classList.remove('text-right');
+      }
+      
+      // Mettre à jour tous les éléments avec l'attribut data-translate
+      const elements = document.querySelectorAll('[data-translate]');
+      elements.forEach(element => {
+        const key = element.getAttribute('data-translate');
+        if (translations[lang] && translations[lang][key]) {
+          if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+            element.placeholder = translations[lang][key];
+          } else {
+            element.innerHTML = translations[lang][key];
+          }
+        }
+      });
+      
+      // Sauvegarder la préférence de langue
+      localStorage.setItem('preferred-language', lang);
+    }
+
+    // Initialiser la langue au chargement de la page
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedLanguage = localStorage.getItem('preferred-language') || 'fr';
+      document.getElementById('language-selector').value = savedLanguage;
+      document.getElementById('language-selector-mobile').value = savedLanguage;
+      changeLanguage(savedLanguage);
+    });
+
+    // Écouter les changements sur les sélecteurs de langue
+    document.getElementById('language-selector').addEventListener('change', function() {
+      changeLanguage(this.value);
+      document.getElementById('language-selector-mobile').value = this.value;
+    });
+
+    document.getElementById('language-selector-mobile').addEventListener('change', function() {
+      changeLanguage(this.value);
+      document.getElementById('language-selector').value = this.value;
+    });
+  </script>
+</body>
+</html>
